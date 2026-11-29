@@ -36,6 +36,24 @@
          :main-opts ["-m" "cognitect.test-runner"]
          :exec-fn cognitect.test-runner.api/test}
 
+  ;; The Datahike evidence adapter (hive-datahike.evidence.store) implements
+  ;; hive-test.evidence.port/IEvidenceStore, which ships in hive-test but is not
+  ;; yet RELEASED. This alias puts the adapter's own test namespace on the
+  ;; classpath and nothing else: hive-test itself is NOT declared here, because
+  ;; a :local/root to a sibling checkout must never be committed and the portable
+  ;; namespaces are not yet in any published artifact. Supply them on the command
+  ;; line instead -- see test-evidence/hive_datahike/evidence/store_test.clj:
+  ;;
+  ;;   clojure -Sdeps '{:aliases {:evsrc {:extra-paths ["<hive-test>/src"]}}}' \
+  ;;           -M:evidence:evsrc -m cognitect.test-runner -d test-evidence
+  ;;
+  ;; `clojure -M:test` is unchanged and stays green without that checkout.
+  :evidence
+  {:extra-paths ["test-evidence"]
+   :extra-deps  {io.github.cognitect-labs/test-runner
+                 {:git/tag "v0.5.1" :git/sha "dfb30dd"}}
+   :main-opts ["-m" "cognitect.test-runner" "-d" "test-evidence"]}
+
   :build
   {:deps {io.github.hive-agi/hive-build {:mvn/version "0.1.28"}}
    :ns-default hive-build.api}}}
