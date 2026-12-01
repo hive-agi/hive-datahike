@@ -1,4 +1,4 @@
-{:paths ["src"]
+{:paths ["src" "resources"]
 
  ;; The private registry. Declared HERE, not only in a developer's user-level
  ;; deps.edn, so a cold clone and CI resolve hive-agi artifacts identically.
@@ -8,7 +8,7 @@
 
         ;; datahike — temporal Datalog store (konserve/persistent-sorted-set
         ;; pulled transitively).
-        org.replikativ/datahike {:mvn/version "0.8.1910"}
+        org.replikativ/datahike {:mvn/version "0.8.1912"}
 
         ;; konserve — pinned to the per-key-lock refcount-reclaim release
         ;; (bounds datahike's :locks channel heap residency).
@@ -21,11 +21,21 @@
         environ/environ {:mvn/version "1.2.0"}
 
         ;; hive-spi — IKGStore / IPersistentKGStore / ITemporalKGStore contracts.
-        io.github.hive-agi/hive-spi {:mvn/version "1.4.9"}
+        io.github.hive-agi/hive-spi {:mvn/version "1.4.18"}
+
+        ;; hive-contracts — IDatalogStore / ITemporalStore / ISchemaMigrator
+        ;; ports + store.conformance. Pinned to the staging sha that carries the
+        ;; storage seam: no published release holds it yet (latest jar 0.2.6).
+        io.github.hive-agi/hive-contracts
+        {:git/url "git@gitea.hive-mcp.com:hive-agi/hive-contracts.git"
+         :git/sha "944d80f50764a913460d4ad95c8821cb421921e8"}
+
+        ;; hive-addon — IAddon, through which the storage providers register.
+        io.github.hive-agi/hive-addon {:mvn/version "1.1.13"}
 
         ;; hive-dsl — Result/rescue DSL. hive-weave — retry/with-recovery auto-heal.
-        io.github.hive-agi/hive-dsl {:mvn/version "0.5.37"}
-        io.github.hive-agi/hive-weave {:mvn/version "0.4.2"}
+        io.github.hive-agi/hive-dsl {:mvn/version "0.6.2"}
+        io.github.hive-agi/hive-weave {:mvn/version "0.4.7"}
 
         com.taoensso/timbre {:mvn/version "6.8.0"}}
 
@@ -36,6 +46,24 @@
          :main-opts ["-m" "cognitect.test-runner"]
          :exec-fn cognitect.test-runner.api/test}
 
+  ;; The Datahike evidence adapter (hive-datahike.evidence.store) implements
+  ;; hive-test.evidence.port/IEvidenceStore, which ships in hive-test but is not
+  ;; yet RELEASED. This alias puts the adapter's own test namespace on the
+  ;; classpath and nothing else: hive-test itself is NOT declared here, because
+  ;; a :local/root to a sibling checkout must never be committed and the portable
+  ;; namespaces are not yet in any published artifact. Supply them on the command
+  ;; line instead -- see test-evidence/hive_datahike/evidence/store_test.clj:
+  ;;
+  ;;   clojure -Sdeps '{:aliases {:evsrc {:extra-paths ["<hive-test>/src"]}}}' \
+  ;;           -M:evidence:evsrc -m cognitect.test-runner -d test-evidence
+  ;;
+  ;; `clojure -M:test` is unchanged and stays green without that checkout.
+  :evidence
+  {:extra-paths ["test-evidence"]
+   :extra-deps  {io.github.cognitect-labs/test-runner
+                 {:git/tag "v0.5.1" :git/sha "dfb30dd"}}
+   :main-opts ["-m" "cognitect.test-runner" "-d" "test-evidence"]}
+
   :build
-  {:deps {io.github.hive-agi/hive-build {:mvn/version "0.1.28"}}
+  {:deps {io.github.hive-agi/hive-build {:mvn/version "0.3.3"}}
    :ns-default hive-build.api}}}
