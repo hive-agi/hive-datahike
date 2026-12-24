@@ -4,15 +4,15 @@
  ;; deps.edn, so a cold clone and CI resolve hive-agi artifacts identically.
  ;; Credentials come from ~/.m2/settings.xml (server id "hive-gitea").
  :mvn/repos {"hive-gitea" {:url "https://gitea.hive-mcp.com/api/packages/hive-agi/maven"}}
- :deps {org.clojure/clojure {:mvn/version "1.12.6"}
+ :deps {org.clojure/clojure {:mvn/version "1.12.8"}
 
         ;; datahike — temporal Datalog store (konserve/persistent-sorted-set
         ;; pulled transitively).
-        org.replikativ/datahike {:mvn/version "0.8.1948"}
+        org.replikativ/datahike {:mvn/version "0.8.2051"}
 
         ;; konserve — pinned to the per-key-lock refcount-reclaim release
         ;; (bounds datahike's :locks channel heap residency).
-        org.replikativ/konserve {:mvn/version "0.9.399"}
+        org.replikativ/konserve {:mvn/version "0.9.426"}
 
         ;; environ — datahike.config REQUIRES environ.core and datahike's own
         ;; pom does not declare it, so a basis that resolves datahike alone
