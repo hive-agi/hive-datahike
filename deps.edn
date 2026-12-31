@@ -21,11 +21,11 @@
         environ/environ {:mvn/version "1.2.0"}
 
         ;; hive-spi — IKGStore / IPersistentKGStore / ITemporalKGStore contracts.
-        io.github.hive-agi/hive-spi {:mvn/version "1.6.2"}
+        io.github.hive-agi/hive-spi {:mvn/version "1.6.4"}
 
         ;; hive-dsl — Result/rescue DSL. hive-weave — retry/with-recovery auto-heal.
-        io.github.hive-agi/hive-dsl {:mvn/version "0.8.4"}
-        io.github.hive-agi/hive-weave {:mvn/version "0.4.10"}
+        io.github.hive-agi/hive-dsl {:mvn/version "0.8.6"}
+        io.github.hive-agi/hive-weave {:mvn/version "0.5.2"}
 
         com.taoensso/timbre {:mvn/version "6.8.0"}}
 
