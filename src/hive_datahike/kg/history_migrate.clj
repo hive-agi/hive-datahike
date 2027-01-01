@@ -1,7 +1,3 @@
-;; Copyright (C) 2026 Pedro Gomes Branquinho (BuddhiLW) <pedrogbranquinho@gmail.com>
-;;
-;; SPDX-License-Identifier: AGPL-3.0-or-later
-
 (ns hive-datahike.kg.history-migrate
   "Copy a Datahike store into a NEW store with `:keep-history? false`.
 
@@ -17,6 +13,7 @@
    to run without `:i-mean-it true`, and refuses a target that already exists."
   (:require [datahike.api :as d]
             [hive-dsl.result :as r]))
+;; SPDX-License-Identifier: MIT
 
 ;; =============================================================================
 ;; Reading the source
